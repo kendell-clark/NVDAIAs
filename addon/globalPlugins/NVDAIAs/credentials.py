@@ -83,7 +83,10 @@ class _PlainCodec:
 def _defaultCodec():
 	if sys.platform == "win32":
 		return _DPAPI()
-	return _PlainCodec()
+	if sys.platform.startswith("linux"):
+		from .linuxCrypto import LinuxCodec
+		return LinuxCodec()
+	raise RuntimeError("Unsupported encryption platform")
 
 
 class CredentialStore:
